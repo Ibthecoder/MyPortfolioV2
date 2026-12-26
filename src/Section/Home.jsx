@@ -62,13 +62,13 @@ const Home = () => (
         </h2>
         <p>
           You work with one person from the first conversation to launch, and
-          after it. I’ve also trained over 100 students to code.
+          after it. I’ve also trained 100+ students to code.
         </p>
         <div className="links">
           <Link className="link" to="/about" viewTransition>
             How I work
           </Link>
-          <Link className="link" to="/about#teaching" viewTransition>
+          <Link className="link" to="/teaching" viewTransition>
             Watch me teach
           </Link>
         </div>

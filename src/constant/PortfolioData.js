@@ -10,12 +10,15 @@ import {
   gitlogo,
   githublogo,
   mysqllogo,
+  nextjslogo,
+  sanitylogo,
 } from "../assets/images/image";
 
 export const MenuItems = [
   { name: "Projects", path: "/project" },
   { name: "About", path: "/about" },
   { name: "Skills", path: "/skills" },
+  { name: "Teaching", path: "/teaching" },
   { name: "Contact", path: "/contact" },
 ];
 
@@ -70,6 +73,13 @@ export const SkillsItems = [
       "I use it for responsive, mobile-friendly web apps.",
   },
   {
+    skillsImg: nextjslogo,
+    skilsTittl: "Next.js",
+    side: "front",
+    skillsWriteup:
+      "I built the Bealine Group web app with it.",
+  },
+  {
     skillsImg: springbootlogo,
     skilsTittl: "Spring Boot",
     side: "back",
@@ -91,10 +101,16 @@ export const SkillsItems = [
     skilsTittl: "MySQL",
     side: "back",
   },
+  {
+    skillsImg: sanitylogo,
+    skilsTittl: "Sanity",
+    side: "back",
+    skillsWriteup:
+      "I used it to manage content on the Bealine Group web app.",
+  },
 ];
 
 // projectGithub is only set where the repository is public and belongs to that project.
-// A project without a projectLink is shown as offline (its domain has expired).
 export const myProjectList = [
   {
     id: "bealine",
@@ -121,17 +137,6 @@ export const myProjectList = [
     imageHeight: 1506,
   },
   {
-    id: "gohar-abbas",
-    projectName: "Gohar Abbas Technical Services",
-    skillsForTheProject: "Tailwind CSS, React",
-    whatTheProjectSolve:
-      "Responsive website for a Dubai company offering AC installation, painting and electrical work for homes and businesses.",
-    image:
-      "https://res.cloudinary.com/ddd6uszk3/image/upload/v1759562012/goharabbasproject_dqermj.png",
-    imageWidth: 2880,
-    imageHeight: 1366,
-  },
-  {
     id: "azure-lodge",
     projectName: "Azure Lodge",
     projectLink: "https://azure-lodge.netlify.app/",
@@ -143,17 +148,6 @@ export const myProjectList = [
     imageWidth: 2872,
     imageHeight: 1552,
     projectGithub: "https://github.com/Ibthecoder/Hotel-project",
-  },
-  {
-    id: "jeed-logistics",
-    projectName: "Jeed Logistics",
-    skillsForTheProject: "Tailwind CSS, React",
-    whatTheProjectSolve:
-      "Responsive website for a consulting firm in fleet and real estate management.",
-    image:
-      "https://res.cloudinary.com/ddd6uszk3/image/upload/v1759562661/jeed-project_oqfqi0.png",
-    imageWidth: 2880,
-    imageHeight: 1636,
   },
   {
     id: "portfolio-v1",

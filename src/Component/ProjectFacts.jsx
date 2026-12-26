@@ -5,13 +5,9 @@ const ProjectFacts = ({ project }) => (
   <>
     <p className="meta">Built with {project.skillsForTheProject}</p>
     <div className="links">
-      {project.projectLink ? (
-        <a className="link" href={project.projectLink} target="_blank" rel="noopener noreferrer">
-          Visit {project.projectName} <FiArrowUpRight aria-hidden="true" />
-        </a>
-      ) : (
-        <span className="meta">Offline, the domain has expired</span>
-      )}
+      <a className="link" href={project.projectLink} target="_blank" rel="noopener noreferrer">
+        Visit {project.projectName} <FiArrowUpRight aria-hidden="true" />
+      </a>
       {project.projectGithub && (
         <a
           className="link"

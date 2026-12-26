@@ -4,4 +4,6 @@ import Contact from "@Section/Contact";
 import Footer from "@Section/Footer";
 import Project from "@Section/Project";
 import Skills from "@Section/Skills";
-export { Home, About, Contact, Footer, Project, Skills };
+import Teaching from "@Section/Teaching";
+import NotFound from "@Section/NotFound";
+export { Home, About, Contact, Footer, Project, Skills, Teaching, NotFound };

@@ -1,6 +1,9 @@
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import ClassEntry from "@Component/ClassEntry";
 import Close from "@Component/Close";
-import Teaching from "@Component/Teaching";
 import { OpenBracket, CloseBracket } from "@Component/Brackets";
+import { classes } from "@constant/Classes";
 import portrait from "../assets/images/portrait.jpg";
 
 const steps = [
@@ -17,6 +20,27 @@ const steps = [
     text: "A project doesn’t end after launch. I refine it based on feedback and keep it efficient.",
   },
 ];
+
+const LatestClass = () => {
+  const [playing, setPlaying] = useState(false);
+  return (
+    <section className="container section" id="teaching">
+      <div className="head">
+        <h2>I also teach</h2>
+        <Link className="link" to="/teaching" viewTransition>
+          See all my classes
+        </Link>
+      </div>
+      <ClassEntry
+        item={classes[0]}
+        heading="h3"
+        playing={playing}
+        onPlay={() => setPlaying(true)}
+        onEnd={() => setPlaying(false)}
+      />
+    </section>
+  );
+};
 
 const About = () => (
   <>
@@ -51,7 +75,7 @@ const About = () => (
         ))}
       </ol>
     </section>
-    <Teaching />
+    <LatestClass />
     <Close />
   </>
 );

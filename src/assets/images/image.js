@@ -9,6 +9,8 @@ import jslogo from "./javascript.svg";
 import gitlogo from "./git-logo.svg";
 import githublogo from "./github-logo.svg";
 import mysqllogo from "./mysql.svg";
+import nextjslogo from "./nextjs.svg";
+import sanitylogo from "./sanity.svg";
 
 export {
   htmllogo,
@@ -22,4 +24,6 @@ export {
   gitlogo,
   githublogo,
   mysqllogo,
+  nextjslogo,
+  sanitylogo,
 };
