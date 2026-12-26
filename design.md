@@ -8,7 +8,7 @@ The wordmark `< Brahim />` is the whole system. Brackets hold things, and they o
 - Black and white only. No accent colour anywhere in the interface.
 - Light: white paper, soft black #0d0d0d. Dark: the same two, swapped.
 - Colour comes only from client screenshots, and from skill logos on hover. Photographs of Brahim are black and white.
-- `.field` inverts a section. Use it for the close and for Contact only.
+- `.field` inverts a section. Use it for the close only, never for a whole page: a full inverted screen looks like the wrong theme.
 
 ## Type
 Mona Sans for everything. Headings 650 weight, slightly wide, tight tracking. Monospace is for real code only.
