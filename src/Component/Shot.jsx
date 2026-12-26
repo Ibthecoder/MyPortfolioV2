@@ -25,8 +25,8 @@ const Shot = ({ project, sizes, eager = false, framed = false }) => (
     </div>
     {framed && (
       <>
-        <OpenBracket className="shot__l" />
-        <CloseBracket className="shot__r" />
+        <OpenBracket bold className="shot__l" />
+        <CloseBracket bold className="shot__r" />
       </>
     )}
   </figure>

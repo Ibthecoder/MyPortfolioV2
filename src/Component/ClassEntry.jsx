@@ -44,8 +44,8 @@ const ClassVideo = ({ item, playing, onPlay, onEnd }) => {
           </button>
         )}
       </div>
-      <OpenBracket className="shot__l" />
-      <CloseBracket className="shot__r" />
+      <OpenBracket bold className="shot__l" />
+      <CloseBracket bold className="shot__r" />
     </figure>
   );
 };
