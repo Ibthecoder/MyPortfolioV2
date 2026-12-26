@@ -16,7 +16,8 @@ Mona Sans for everything. Headings 650 weight, slightly wide, tight tracking. Mo
 ## Components
 - `HeroScene`: the pinned opening. Reduced motion gets a plain stacked version.
 - `BothSides`: plain-English steps that light up with the Java that does them. Always labelled as a simulation.
-- `Shot framed`: a project image that opens between brackets as it scrolls in.
+- `Shot framed`: a project image that opens inside a code tag as it scrolls in.
+- Brackets around an image are bold, `<` at the top left and `/>` at the bottom right. Never put `<` and `>` at the middle of its sides: visitors take them for carousel arrows and click.
 - `.tag`: a word that gains brackets on hover, focus or when it is the current page.
 
 ## Rules

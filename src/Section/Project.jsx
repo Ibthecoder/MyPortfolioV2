@@ -55,8 +55,8 @@ const Project = () => {
                     <Shot project={project} sizes="(min-width: 60rem) 56vw, 1px" eager />
                   </div>
                 ))}
-                <OpenBracket className="viewer__l" />
-                <CloseBracket className="viewer__r" />
+                <OpenBracket bold className="viewer__l" />
+                <CloseBracket bold className="viewer__r" />
               </div>
             </div>
           </div>

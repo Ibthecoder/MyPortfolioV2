@@ -4,7 +4,7 @@ import ScanMeBtn from "@Component/ScanMeBtn";
 
 const Close = () => (
   <section className="field close">
-    <OpenBracket className="close__l" />
+    <OpenBracket bold className="close__l" />
     <div className="container">
       <h2>Let’s build something that scales.</h2>
       <div className="links links--btn">
@@ -14,7 +14,7 @@ const Close = () => (
         </Link>
       </div>
     </div>
-    <CloseBracket className="close__r" />
+    <CloseBracket bold className="close__r" />
   </section>
 );
 

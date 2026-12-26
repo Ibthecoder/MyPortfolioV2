@@ -53,14 +53,14 @@ const About = () => (
         </p>
       </div>
       <figure className="portrait">
-        <OpenBracket className="portrait__l" />
+        <OpenBracket bold className="portrait__l" />
         <img
           src={portrait}
           width="720"
           height="1280"
           alt="Oladipupo Ibrahim in a striped shirt, looking at the camera"
         />
-        <CloseBracket className="portrait__r" />
+        <CloseBracket bold className="portrait__r" />
       </figure>
     </section>
 
