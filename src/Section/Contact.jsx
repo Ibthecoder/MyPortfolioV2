@@ -31,7 +31,7 @@ const Contact = () => {
   };
 
   return (
-    <section className="field contact">
+    <section className="contact">
       <div className="container">
         <h1>Need a developer? Let’s talk.</h1>
         <div className="contact__mail">
