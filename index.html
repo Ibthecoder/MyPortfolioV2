@@ -18,12 +18,26 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Pochaevsk&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&display=swap"
       rel="stylesheet"
     />
     <!-- font-end -->
+    <meta name="theme-color" content="#ffffff" />
+    <script>
+      // Light is the default; dark only when the visitor has chosen it. Runs before paint.
+      try {
+        if (localStorage.getItem("theme") === "dark") {
+          document.documentElement.dataset.theme = "dark";
+          document.querySelector('meta[name="theme-color"]').content = "#0d0d0d";
+        }
+      } catch (e) {}
+    </script>
 
-    <title>oladipupoibrahim</title>
+    <title>Brahim, the studio of Oladipupo Ibrahim</title>
+    <meta
+      name="description"
+      content="Oladipupo Ibrahim is a senior fullstack developer based in Nigeria, working remotely worldwide with React, Java and Spring Boot."
+    />
   </head>
   <body>
     <div id="root"></div>

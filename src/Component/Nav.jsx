@@ -1,127 +1,80 @@
 import { useState, useEffect, useRef } from "react";
-import { NavLink } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import { MenuItems } from "@constant/PortfolioData";
+import { OpenBracket, CloseBracket } from "@Component/Brackets";
+import ThemeToggle from "@Component/ThemeToggle";
+import ScanMeBtn from "@Component/ScanMeBtn";
 
 const Nav = () => {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
   const menuRef = useRef(null);
+  const toggleRef = useRef(null);
+  const closeMenu = () => setIsOpen(false);
 
-  const toggleMenu = () => {
-    setIsMobileMenuOpen(!isMobileMenuOpen);
-  };
-
-  // Close menu when clicking outside
-useEffect(() => {
+  // Close the menu on an outside click or Escape
+  useEffect(() => {
+    if (!isOpen) return;
     const handleClickOutside = (event) => {
-      if (menuRef.current && !menuRef.current.contains(event.target)) {
-        setIsMobileMenuOpen(false);
-      }
+      if (!menuRef.current?.contains(event.target)) closeMenu();
     };
-
-    if (isMobileMenuOpen) {
-      document.addEventListener("mousedown", handleClickOutside);
-    }
-
+    const handleKey = (event) => {
+      if (event.key !== "Escape") return;
+      closeMenu();
+      toggleRef.current?.focus();
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleKey);
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKey);
     };
-  }, [isMobileMenuOpen]);
+  }, [isOpen]);
 
   return (
-    <>
-      <header className="bg-gray-50 lg:py-8">
-        <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
-          {/* Navigation Bar */}
-          <nav className="relative flex items-center justify-between h-16 bg-white lg:rounded-md lg:shadow-lg lg:h-24 lg:px-8 lg:py-6">
-            <div className="flex-shrink-0">
-              <NavLink to={"/"}>
-                <h3 className="text-2xl font-extrabold font-[Pochaevsk] cursor-pointer">
-                  {" "}
-                  {"< Brahim />"}{" "}
-                </h3>
-              </NavLink>
-            </div>
-
-            {/* Mobile Hamburger Button */}
-            <button
-              type="button"
-              onClick={toggleMenu}
-              className="inline-flex p-2 ml-5 text-black transition-all duration-200 rounded-md lg:hidden focus:bg-gray-100 hover:bg-gray-100"
-            >
-              {/* Hamburger Icon */}
-              <svg
-                className={`w-6 h-6 ${isMobileMenuOpen ? "hidden" : "block"}`}
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  d="M4 6h16M4 12h16m-7 6h7"
-                />
-              </svg>
-
-              {/* Close Icon */}
-              <svg
-                className={`w-6 h-6 ${isMobileMenuOpen ? "block" : "hidden"}`}
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  d="M6 18L18 6M6 6l12 12"
-                />
-              </svg>
-            </button>
-
-            {/* Desktop Menu */}
-            <ul className="hidden lg:flex lg:items-center lg:space-x-10">
-              {MenuItems.map(({ name, path }) => (
-                <li key={path}>
-                  <NavLink
-                    to={path}
-                    title={name}
-                    className="text-base font-semibold font-[Pochaevsk] text-black transition-all duration-200 hover:text-blue-600 focus:text-blue-600 cursor-pointer "
-                  >
-                    {name}
-                  </NavLink>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          {/* Mobile Menu Slide-in from Right */}
-          <div
-            ref={menuRef}
-            className={`fixed inset-y-0 right-0 w-64 transform bg-white shadow-lg transition-transform duration-300 ease-in-out z-50 ${
-              isMobileMenuOpen ? "translate-x-0" : "translate-x-full"
-            } lg:hidden`}
-          >
-            <ul className="flex flex-col items-start space-y-6 p-6 mt-10 ">
-              {MenuItems.map(({ name, path }) => (
-                <li key={path} className="w-full">
-                  <NavLink
-                    to={path}
-                    title={name}
-                    className="text-base font-[Pochaevsk] font-medium text-black transition-all duration-200 hover:text-blue-600 focus:text-blue-600"
-                    onClick={toggleMenu}
-                  >
-                    {name}
-                  </NavLink>
-                </li>
-              ))}
-            </ul>
-          </div>
+    <header className="site" ref={menuRef}>
+      <nav aria-label="Main" className="container site__bar">
+        <Link
+          to="/"
+          className="mark"
+          aria-label="Brahim, home"
+          onClick={closeMenu}
+          viewTransition
+        >
+          <i>&lt;</i> Brahim <i>/&gt;</i>
+        </Link>
+        <div id="site-menu" className={`site__menu ${isOpen ? "is-open" : ""}`}>
+          <ul className="site__links">
+            {MenuItems.map(({ name, path }, i) => (
+              <li key={path} style={{ "--i": i }}>
+                <NavLink to={path} className="tag" onClick={closeMenu} viewTransition>
+                  {name}
+                </NavLink>
+              </li>
+            ))}
+          </ul>
+          <OpenBracket className="site__l" />
+          <CloseBracket className="site__r" />
         </div>
-      </header>
-    </>
+        <div className="site__tools">
+          <ThemeToggle />
+          <ScanMeBtn />
+          <button
+            ref={toggleRef}
+            type="button"
+            className="icon-btn site__toggle"
+            onClick={() => setIsOpen((open) => !open)}
+            aria-expanded={isOpen}
+            aria-controls="site-menu"
+            aria-label={isOpen ? "Close menu" : "Open menu"}
+          >
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+            </svg>
+          </button>
+        </div>
+      </nav>
+    </header>
   );
 };
 

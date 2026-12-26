@@ -1,62 +1,35 @@
-import { useState } from "react";
+import Close from "@Component/Close";
 import { SkillsItems } from "../constant/PortfolioData";
-import ButtonWrapper from "@Component/ButtonWrapper";
-const Skills = () => {
-  const [showMore, setshowMore] = useState(false);
-  const handleToggle = () => {
-    setshowMore(!showMore);
-  };
-  return (
-    <>
-      <section className="py-10 bg-white sm:py-16 lg:py-24 max-sm:mt-20">
-        <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8 ">
-          <div className="grid grid-cols-1 text-center sm:grid-cols-2 gap-y-8 lg:grid-cols-4 sm:gap-12">
-            {SkillsItems.slice(0, 4).map((logo, index) => (
-              <div key={index}>
-                <div className="flex items-center justify-center w-20 h-20 mx-auto">
-                  <img src={logo.skillsImg} alt={logo.skilsTittl} />
-                </div>
-                <h3 className="mt-8 text-lg font-semibold text-black font-[Pochaevsk]">
-                  {logo.skilsTittl}
-                </h3>
-                <p className="mt-4 text-sm text-gray-600">
-                  {logo.skillsWriteup}
-                </p>
-              </div>
+
+const groups = [
+  ["front", "Front end"],
+  ["back", "Back end"],
+  ["version", "Version control"],
+];
+
+const Skills = () => (
+  <>
+    <div className="container page">
+      <h1>Skills</h1>
+      {groups.map(([side, title]) => (
+        <section key={side} className="skills">
+          <h2>{title}</h2>
+          <ul>
+            {SkillsItems.filter((skill) => skill.side === side).map((skill) => (
+              <li key={skill.skilsTittl}>
+                <span className="skills__logo">
+                  <img src={skill.skillsImg} alt="" width="32" height="32" />
+                </span>
+                <h3 className="tag">{skill.skilsTittl}</h3>
+                {skill.skillsWriteup && <p>{skill.skillsWriteup}</p>}
+              </li>
             ))}
-          </div>
-
-          {/* Hidden Section: Displayed on Button Click */}
-          {showMore && (
-            <div className="grid grid-cols-1 text-center sm:grid-cols-2 gap-y-8 lg:grid-cols-4 sm:gap-12 mt-40">
-              {SkillsItems.slice(4).map((logo, index) => (
-                <div key={index + 4}>
-                  <div className="flex items-center justify-center w-20 h-20 mx-auto">
-                    <img src={logo.skillsImg} alt={logo.skilsTittl} />
-                  </div>
-                  <h3 className="mt-8 text-lg font-semibold font-[Pochaevsk] text-black">
-                    {logo.skilsTittl}
-                  </h3>
-                  <p className="mt-4 text-sm text-gray-600">
-                    {logo.skillsWriteup}
-                  </p>
-                </div>
-              ))}
-              <br />
-              <br />
-            </div>
-          )}
-
-          {/*  */}
-          <div className="text-center mt-8">
-            <ButtonWrapper onClick={handleToggle}>
-              {showMore ? "ShowLess" : "ShowMore"}
-            </ButtonWrapper>
-          </div>
-        </div>
-      </section>
-    </>
-  );
-};
+          </ul>
+        </section>
+      ))}
+    </div>
+    <Close />
+  </>
+);
 
 export default Skills;
