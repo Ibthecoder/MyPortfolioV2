@@ -1,10 +1,8 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { FiMoon, FiSun } from "react-icons/fi";
 
-const root = document.documentElement;
-
 const apply = (theme) => {
-  root.dataset.theme = theme;
+  document.documentElement.dataset.theme = theme;
   document.querySelector('meta[name="theme-color"]').content =
     theme === "dark" ? "#0d0d0d" : "#ffffff";
   try {
@@ -15,10 +13,13 @@ const apply = (theme) => {
 };
 
 const ThemeToggle = () => {
-  const [theme, setTheme] = useState(root.dataset.theme || "light");
+  const [theme, setTheme] = useState("light");
+  // The page is built in light mode; index.html has already set the saved theme.
+  useEffect(() => setTheme(document.documentElement.dataset.theme || "light"), []);
   const next = theme === "dark" ? "light" : "dark";
 
   const toggle = () => {
+    const root = document.documentElement;
     setTheme(next);
     if (!document.startViewTransition) return apply(next);
     root.classList.add("is-theming");

@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import PropTypes from "prop-types";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { Link } from "react-router-dom";
@@ -11,7 +11,11 @@ import Shot from "@Component/Shot";
 // part to open the lead project between them.
 const HeroScene = ({ project }) => {
   const ref = useRef(null);
-  const still = useReducedMotion();
+  const reduced = useReducedMotion();
+  // The built HTML has the moving version, so switch only after the page has started.
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
+  const still = ready && reduced;
   const { scrollYProgress: p } = useScroll({
     target: ref,
     offset: ["start start", "end end"],
@@ -48,11 +52,11 @@ const HeroScene = ({ project }) => {
           className="container scene__intro"
           style={on({ opacity: introOpacity, visibility: introVisibility })}
         >
-          <h1>Senior fullstack developer for the modern web</h1>
+          <h1>Oladipupo Ibrahim, senior fullstack developer</h1>
           <div>
             <p>
-              The one-person studio of Oladipupo Ibrahim, based in Nigeria and
-              working remotely worldwide.
+              Brahim is my one-person studio, based in Nigeria and working
+              remotely worldwide.
             </p>
             <div className="links links--btn">
               <ScanMeBtn />
