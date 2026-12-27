@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { Outlet, ScrollRestoration } from "react-router-dom";
+import PageMeta from "@Component/PageMeta";
 import Nav from "@Component/Nav";
 import Footer from "@Section/Footer";
 
@@ -25,6 +26,7 @@ const PageLayout = () => {
 
   return (
     <>
+      <PageMeta />
       <a className="skip" href="#main">
         Skip to content
       </a>
