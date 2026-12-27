@@ -2,6 +2,7 @@ import PropTypes from "prop-types";
 import { OpenBracket, CloseBracket } from "@Component/Brackets";
 
 // Cloudinary resizes and compresses on the fly, so the 2880px originals never ship.
+// Pictures kept in this repo are used as they are.
 const sized = (url, width) =>
   url.replace("/upload/", `/upload/f_auto,q_auto,c_limit,w_${width}/`);
 
@@ -13,9 +14,11 @@ const Shot = ({ project, sizes, eager = false, framed = false }) => (
     >
       <img
         src={sized(project.image, 1440)}
-        srcSet={[480, 960, 1440, 2160]
-          .map((w) => `${sized(project.image, w)} ${w}w`)
-          .join(", ")}
+        srcSet={
+          project.image.includes("/upload/")
+            ? [480, 960, 1440, 2160].map((w) => `${sized(project.image, w)} ${w}w`).join(", ")
+            : undefined
+        }
         sizes={sizes}
         width={project.imageWidth}
         height={project.imageHeight}

@@ -319,15 +319,15 @@
   .site__toggle[aria-expanded="true"] line:last-child { transform: rotate(-45deg); }
 
   /* a small card that the brackets open, like the wordmark */
-  .site__menu { --half: 104px; position: absolute; top: calc(var(--bar) + 0.25rem); right: var(--gutter); width: calc(var(--half) * 2); margin: 0; filter: drop-shadow(0 0 2px var(--paper)) drop-shadow(0 0 2px var(--paper)) drop-shadow(0 14px 22px rgb(0 0 0 / 0.22)); visibility: hidden; transition: visibility 0s 0.35s; }
+  .site__menu { --half: 104px; position: absolute; top: calc(var(--bar) + 0.25rem); right: var(--gutter); width: calc(var(--half) * 2); margin: 0; filter: drop-shadow(0 0 0.75px var(--ink-2)) drop-shadow(0 0 0.75px var(--ink-2)) drop-shadow(0 14px 22px rgb(0 0 0 / 0.22)); visibility: hidden; transition: visibility 0s 0.35s; }
   .site__menu.is-open { visibility: visible; transition-delay: 0s; }
-  .site__links { display: block; padding: 0.75rem 0; background: var(--ink); color: var(--paper); clip-path: inset(0 50% round 16px); transition: clip-path 0.35s var(--ease-both); }
+  .site__links { display: block; padding: 0.75rem 0; background: var(--paper); color: var(--ink); clip-path: inset(0 50% round 16px); transition: clip-path 0.35s var(--ease-both); }
   .is-open .site__links { clip-path: inset(0 0% round 16px); transition: clip-path 0.55s var(--ease); }
   .site__links li { padding-left: 2.6rem; opacity: 0; transform: translateY(10px); transition: opacity 0.15s, transform 0.15s; }
   .is-open .site__links li { opacity: 1; transform: none; transition: opacity 0.3s, transform 0.5s var(--ease); transition-delay: calc(0.1s + var(--i) * 0.05s); }
   .site__links a { display: inline-flex; min-height: 48px; font-size: 1.3rem; font-weight: 650; letter-spacing: -0.02em; }
   .site__links .tag::before, .site__links .tag::after { color: inherit; }
-  .site__menu .bracket { position: absolute; top: calc(50% - 28px); display: block; height: 56px; stroke: var(--paper); opacity: 0; pointer-events: none; transition: transform 0.35s var(--ease-both), opacity 0.12s; }
+  .site__menu .bracket { position: absolute; top: calc(50% - 28px); display: block; height: 56px; stroke: var(--ink); opacity: 0; pointer-events: none; transition: transform 0.35s var(--ease-both), opacity 0.12s; }
   .site__menu .site__l { left: 8px; transform: translateX(calc(var(--half) - 42px)); }
   .site__menu .site__r { right: 8px; transform: translateX(calc(42px - var(--half))); }
   .site__menu.is-open .bracket { transform: none; transition: transform 0.55s var(--ease); animation: handles 0.55s linear; }
