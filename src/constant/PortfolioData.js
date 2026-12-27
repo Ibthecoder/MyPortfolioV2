@@ -13,6 +13,7 @@ import {
   nextjslogo,
   sanitylogo,
 } from "../assets/images/image";
+import dettyDecember from "../assets/projects/detty-december-recap.jpg";
 
 export const MenuItems = [
   { name: "Projects", path: "/project" },
@@ -135,6 +136,18 @@ export const myProjectList = [
       "https://res.cloudinary.com/ddd6uszk3/image/upload/v1773753372/Screenshot_2026-03-17_at_2.14.44_PM_zbpy38.png",
     imageWidth: 2880,
     imageHeight: 1506,
+  },
+  {
+    id: "detty-december-recap",
+    projectName: "Detty December Recap",
+    projectLink: "https://detty-december-recap.pages.dev/",
+    skillsForTheProject:
+      "React, JavaScript, Tailwind CSS, Vite, Mediabunny, Cloudflare Pages",
+    whatTheProjectSolve:
+      "Pick your December photos and get a short video with your stats and a funny verdict to share. It is free, needs no account, and the video is made in the browser, so photos are never uploaded.",
+    image: dettyDecember,
+    imageWidth: 2160,
+    imageHeight: 1164,
   },
   {
     id: "azure-lodge",
